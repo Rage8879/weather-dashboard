@@ -1,0 +1,117 @@
+.search-bar {
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+
+.search-input-container {
+  position: relative;
+  display: flex;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.search-input-container:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.search-input-container:focus-within {
+  box-shadow: 0 12px 40px rgba(116, 185, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.search-input {
+  flex: 1;
+  padding: 18px 25px;
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  color: #333;
+  outline: none;
+  font-weight: 500;
+}
+
+.search-input::placeholder {
+  color: #666;
+  font-weight: 400;
+}
+
+.search-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.search-button {
+  padding: 18px 25px;
+  border: none;
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+}
+
+.search-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0984e3, #74b9ff);
+  transform: scale(1.05);
+}
+
+.search-button:active {
+  transform: scale(0.98);
+}
+
+.search-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .search-input {
+    padding: 16px 20px;
+    font-size: 1rem;
+  }
+
+  .search-button {
+    padding: 16px 20px;
+    min-width: 55px;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-input {
+    padding: 14px 18px;
+    font-size: 0.95rem;
+  }
+
+  .search-button {
+    padding: 14px 18px;
+    min-width: 50px;
+  }
+
+  .search-input::placeholder {
+    font-size: 0.9rem;
+  }
+}
